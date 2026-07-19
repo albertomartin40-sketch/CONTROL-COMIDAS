@@ -1,0 +1,16 @@
+{
+  "name": "Control de comidas · Club Hemingway",
+  "short_name": "Comidas CH",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f1e9",
+  "theme_color": "#7a451f",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

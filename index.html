@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a451f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Control de comidas · Club Hemingway</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="logo.png" alt="Club Hemingway" class="logo">
+    <div>
+      <h1>Control diario de comidas</h1>
+      <p id="todayLabel"></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="registerView" class="card">
+      <h2>Registrar comida</h2>
+
+      <div class="grid">
+        <label>
+          Departamento
+          <select id="department">
+            <option value="">Seleccionar</option>
+            <option>Cocina</option>
+            <option>Steward</option>
+            <option>Mantenimiento</option>
+            <option>Seguridad</option>
+            <option>Alimentos y Bebidas</option>
+            <option>Administración</option>
+            <option>Recepción</option>
+            <option>Ama de llaves</option>
+            <option>Otros</option>
+          </select>
+        </label>
+
+        <label>
+          Tipo de comida
+          <select id="mealType">
+            <option value="">Seleccionar</option>
+            <option value="Almuerzo">Almuerzo</option>
+            <option value="Cena">Cena</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Nombre o código del colaborador
+        <input id="employee" autocomplete="off" placeholder="Ej.: 1045 o Juan Pérez">
+      </label>
+
+      <div class="signature-wrap">
+        <div class="signature-head">
+          <span>Firma en la pantalla</span>
+          <button id="clearSignature" class="link-btn" type="button">Borrar firma</button>
+        </div>
+        <canvas id="signatureCanvas" width="900" height="360" aria-label="Área de firma"></canvas>
+      </div>
+
+      <label class="checkline">
+        <input type="checkbox" id="confirmCheck">
+        Confirmo que recibí la comida indicada.
+      </label>
+
+      <button id="saveBtn" class="primary" type="button">CONFIRMAR REGISTRO</button>
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Almuerzos hoy</span>
+        <strong id="lunchCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Cenas hoy</span>
+        <strong id="dinnerCount">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Total hoy</span>
+        <strong id="totalCount">0</strong>
+      </article>
+    </section>
+
+    <section class="card admin">
+      <div class="section-title">
+        <h2>Registros del día</h2>
+        <div class="actions">
+          <button id="exportBtn" type="button">Exportar CSV</button>
+          <button id="clearDayBtn" class="danger" type="button">Borrar día</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="filterDepartment">
+          <option value="">Todos los departamentos</option>
+        </select>
+        <select id="filterMeal">
+          <option value="">Todas las comidas</option>
+          <option>Almuerzo</option>
+          <option>Cena</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Colaborador</th>
+              <th>Departamento</th>
+              <th>Comida</th>
+              <th>Firma</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="duplicateDialog">
+    <h3>Registro duplicado</h3>
+    <p id="duplicateText"></p>
+    <button id="closeDuplicate" class="primary" type="button">ENTENDIDO</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
